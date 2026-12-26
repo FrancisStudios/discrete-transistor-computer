@@ -1,84 +1,42 @@
 # Memory
 
+`Images work best with dark-mode`
+
 So I wanted to design a **memory cell**, but I didn't just wanted to use something I learned as a "shape" - of course I knew about flip-flops but I wanted to design mine from ground-up. So instead I used what I knew about transistors.
 
 So I set one of them up in a simple configuration just like this:
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 380" width="420" height="380">
-  <style>
-    .wire { stroke: #ffffff; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .comp { stroke: #ffffff; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .fill-dark { fill: #ffffff; }
-    .label { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 600; fill: #ffffff; }
-    .sublabel { font-family: system-ui, -apple-system, sans-serif; font-size: 12px; fill: #ffffff; }
-  </style>
+![image-alt](./img/simple-transistor-circuit.svg)
 
-  
-  <line x1="60" y1="40" x2="340" y2="40" class="wire" />
-  <text x="45" y="45" class="label" text-anchor="end">VCC</text>
+Now when I press the SW, the LED diode (D) lights up, right? That's how a transistor works. 
 
-  
-  
-  <line x1="250" y1="40" x2="250" y2="70" class="wire" />
-  <circle cx="250" cy="40" r="3.5" class="fill-dark" />
+There is a trick with relays - I like to use a lot, when you connect a paralell power line from the C to one of the NO contact(s) - back to the coil - the relay can "hold itself" right after It's been powered up once. 
 
-  
-  <polyline points="250,70 240,76 260,86 240,96 260,106 240,116 260,126 250,132" class="comp" />
-  <text x="272" y="106" class="label">R</text>
+![image-alt](./img/relay-hold-circuit.svg)
 
-  
-  <line x1="250" y1="132" x2="250" y2="160" class="wire" />
+Now I wonder if I can do the same with a transistor. 
+Since transistors are not dry-contact machines. They don't have NO / NC terminals, but they have different properties that I can **exploit** to establish the same logic.
 
-  
-  <polygon points="236,160 264,160 250,185" class="comp fill-dark" />
-  <line x1="234" y1="185" x2="266" y2="185" class="comp" />
-  <text x="272" y="177" class="label">D</text>
+So I want to make a LED turn on - and held turned on until I break the contact forcefully (RESET).
 
-  
-  <line x1="250" y1="185" x2="250" y2="235" class="wire" />
+For this I use an NPN transistor (look at the previous design) and I know that on the collector side - when the current is flowing (the transistor is turned on) the voltage is **zero** - as there should not be any potential difference (closed loop).
 
-  
-  
-  <circle cx="236" cy="255" r="28" class="comp" stroke-width="2" />
-  
-  <line x1="224" y1="235" x2="224" y2="275" class="comp" stroke-width="3.5" />
-  
-  <line x1="224" y1="247" x2="250" y2="235" class="wire" />
-  
-  <line x1="224" y1="263" x2="250" y2="275" class="wire" />
-  
-  <polygon points="250,275 239,274 244,266" class="fill-dark" />
-  <text x="274" y="260" class="label">Q (NPN)</text>
+Now if I drive the base of a second NPN transistor from the collector - I got an inverted behavior. When the first transistor is turned on, the voltage at the second transistor's base should be 0 (the second transistor stays off) - and when the first transistor is off, the voltage at the second transistor's base should rise to VCC (as the first transistor's loop is open, the difference between collector and emitter (GND) should be around the VCC rail). 
 
-  
-  
-  <line x1="90" y1="40" x2="90" y2="255" class="wire" />
-  <circle cx="90" cy="40" r="3.5" class="fill-dark" />
-  <line x1="90" y1="255" x2="100" y2="255" class="wire" />
+Now I have a signal and the inversion of that signal on the two transistors. Now from the second transistor's collector, I draw a line to the base of the first transistor (and putting some resistance) - so what happens now? 
 
-  
-  <circle cx="100" cy="255" r="3" class="comp" fill="#fff" />
-  <circle cx="136" cy="255" r="3" class="comp" fill="#fff" />
-  <line x1="98" y1="244" x2="138" y2="244" class="comp" />
-  <line x1="118" y1="244" x2="118" y2="233" class="comp" />
-  <line x1="110" y1="233" x2="126" y2="233" class="comp" />
-  <text x="118" y="225" class="sublabel" text-anchor="middle">SW</text>
+When the first transistor turns on, the second turns off. When the second turns off, the voltage at it's collector rises to VCC - driving it back to the first transistor's base - which keeps the first transistor on - and that keeps the second off. So this circuit has a memory now. 
 
-  
-  <line x1="136" y1="255" x2="152" y2="255" class="wire" />
+![image-alt](./img/flip-flop-simple.svg)
 
-  
-  <polyline points="152,255 157,247 165,263 173,247 181,263 189,247 197,263 202,255" class="comp" />
-  <text x="177" y="238" class="sublabel" text-anchor="middle">R_B</text>
 
-  
-  <line x1="202" y1="255" x2="224" y2="255" class="wire" />
+Now when I press the switch, D1 stucks turned on, until I disconnect the (Rf) resistor's feedback loop. And this means now we have a **SET point** (the switch) and the **RESET point** (the Rf resistor's loop)
 
-  
-  <line x1="250" y1="275" x2="250" y2="325" class="wire" />
-  
-  <line x1="234" y1="325" x2="266" y2="325" class="comp" />
-  <line x1="240" y1="333" x2="260" y2="333" class="comp" />
-  <line x1="246" y1="341" x2="254" y2="341" class="comp" />
-  <text x="250" y="360" class="label" text-anchor="middle">GND</text>
-</svg>
+Now if I swap the switch with another transistor and I integrate a transistor by the Rf resistor, I can **digitally control** setting and reseting the memory cell. I can read the value from D1 (output) or D2 (!output).
+
+
+As a next step I have to figure out how can I access each memory cell in a multiplexed way. So I order them in rows and columns. The columns should be 8 cell wide and there should be as many rows as I can fit on my PCB. 
+
+I call the columns **bit select** and the rows **byte select** now to select any memory cell, I have to power one bit select line and one byte select line - so I can address each to SET them. 
+
+![image-alt](./img/memory-grid.svg)

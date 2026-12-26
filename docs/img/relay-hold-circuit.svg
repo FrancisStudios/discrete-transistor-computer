@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" width="680" height="420" fill="none">
+    <style>
+    .wire { stroke: #FFFFFF; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke: #FFFFFF; stroke-width: 1.8; stroke-dasharray: 6 5; }
+    .label { fill: #FFFFFF; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 600; }
+    .sublabel { fill: #FFFFFF; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; opacity: 0.9; }
+    .dot { fill: #FFFFFF; }
+    </style>
+
+
+    <line x1="60" y1="52" x2="620" y2="52" class="wire" stroke-width="3.5" />
+    <text x="60" y="34" class="label" font-size="16">VCC</text>
+
+
+    <line x1="60" y1="372" x2="620" y2="372" class="wire" stroke-width="3.5" />
+    <text x="60" y="400" class="label" font-size="16">GND</text>
+
+
+    <line x1="170" y1="52" x2="170" y2="92" class="wire" />
+    <circle cx="170" cy="52" r="4.5" class="dot" />
+
+
+    <circle cx="170" cy="96" r="4" class="wire" />
+    <circle cx="170" cy="140" r="4" class="wire" />
+    <line x1="170" y1="99" x2="192" y2="136" class="wire" />
+    <line x1="154" y1="118" x2="181" y2="118" class="dashed" />
+    <line x1="154" y1="108" x2="154" y2="128" class="wire" />
+    <text x="138" y="114" text-anchor="end" class="label">START</text>
+    <text x="138" y="130" text-anchor="end" class="sublabel">(NO button)</text>
+
+
+    <line x1="170" y1="144" x2="170" y2="192" class="wire" />
+    <circle cx="170" cy="168" r="4.5" class="dot" />
+
+
+    <circle cx="170" cy="196" r="4" class="wire" />
+    <circle cx="170" cy="240" r="4" class="wire" />
+    <line x1="176" y1="196" x2="176" y2="240" class="wire" />
+    <line x1="154" y1="218" x2="176" y2="218" class="wire" />
+    <line x1="154" y1="208" x2="154" y2="228" class="wire" />
+    <text x="138" y="214" text-anchor="end" class="label">STOP</text>
+    <text x="138" y="230" text-anchor="end" class="sublabel">(NC button)</text>
+
+
+    <line x1="170" y1="244" x2="170" y2="262" class="wire" />
+
+
+    <path d="M 170 262
+           C 152 262, 152 275, 170 275
+           C 152 275, 152 288, 170 288
+           C 152 288, 152 301, 170 301
+           C 152 301, 152 314, 170 314" class="wire" fill="none" />
+    <text x="138" y="293" text-anchor="end" class="label">K1 coil</text>
+
+
+    <line x1="170" y1="314" x2="170" y2="372" class="wire" />
+    <circle cx="170" cy="372" r="4.5" class="dot" />
+
+
+    <line x1="340" y1="52" x2="340" y2="262" class="wire" />
+    <circle cx="340" cy="52" r="4.5" class="dot" />
+    <circle cx="340" cy="266" r="4" class="wire" />
+    <circle cx="340" cy="310" r="4" class="wire" />
+    <line x1="340" y1="269" x2="362" y2="306" class="wire" />
+    <text x="372" y="274" class="label">K1 (NO)</text>
+    <text x="372" y="308" class="sublabel">Holding</text>
+    <text x="372" y="322" class="sublabel">contact</text>
+
+
+    <path d="M 340 314 L 340 340 L 260 340 L 260 168 L 170 168" class="wire" fill="none" />
+
+
+    <line x1="530" y1="52" x2="530" y2="128" class="wire" />
+    <circle cx="530" cy="52" r="4.5" class="dot" />
+    <rect x="492" y="128" width="76" height="44" rx="4" class="wire" />
+    <text x="530" y="155" text-anchor="middle" class="label">Load</text>
+    <line x1="530" y1="172" x2="530" y2="262" class="wire" />
+
+
+    <circle cx="530" cy="266" r="4" class="wire" />
+    <circle cx="530" cy="310" r="4" class="wire" />
+    <line x1="530" y1="269" x2="552" y2="306" class="wire" />
+    <text x="562" y="274" class="label">K1 (NO)</text>
+    <text x="562" y="308" class="sublabel">Secondary</text>
+    <text x="562" y="322" class="sublabel">contact</text>
+
+
+    <line x1="530" y1="314" x2="530" y2="372" class="wire" />
+    <circle cx="530" cy="372" r="4.5" class="dot" />
+
+
+    <line x1="176" y1="288" x2="546" y2="288" class="dashed" />
+</svg>
