@@ -40,3 +40,11 @@ As a next step I have to figure out how can I access each memory cell in a multi
 I call the columns **bit select** and the rows **byte select** now to select any memory cell, I have to power one bit select line and one byte select line - so I can address each to SET them. 
 
 ![image-alt](./img/memory-grid.svg)
+
+Now I have to come up with two grids, `SET GRID` and `RESET GRID` where each intersection has to be an `and gate` constructed from 2 transistors. When both of the transistors are activated, it drains or sets the **flip-flop** digitally.
+
+So I came up with the following design:
+
+![image-alt](./img/my-memory-cell-design.svg)
+
+This encorporates the **set** and **reset** grid selector gates and the flip-flop inbetween.
